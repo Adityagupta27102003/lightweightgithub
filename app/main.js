@@ -34,6 +34,7 @@ function createGitDirectory() {
 function handleCatFileCommand() {
     const flag = process.argv[3];
     const commitSHA = process.argv[4];
+    console.log(flag, commitSHA);
     const command = new CatFileCommand(flag, commitSHA);
     gitClient.run(command);
 }
