@@ -2,7 +2,6 @@ const fs = require("fs");
 const path = require("path");
 const GitClient = require("./commands/client.js");
 const CatFileCommand = require("./commands/cat-file.js");
-
 const gitClient = new GitClient();
 const command = process.argv[2];
 
