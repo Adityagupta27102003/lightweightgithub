@@ -9,36 +9,30 @@ class CatFileCommand {
     }
 
     execute() {
-        const flag = this.flag;
-        const commitSHA = this.commitSHA;
-
-        switch (flag) {
-            case "-p":
-                {
-                    const folder = commitSHA.slice(0, 2);
-                    const fileName = commitSHA.slice(2);
-                    const completepath = path.join(
-                        process.cwd(),
-                        ".git",
-                        "objects",
-                        folder,
-                        fileName
-                    );
-
-                    if (!fs.existsSync(completepath)) {
-                        throw new Error(`Not a valid object name ${commitSHA}`);
-                    }
-
-                    const fileContent = fs.readFileSync(completepath);
-                    const outputBuffer = zlib.inflateSync(fileContent);
-                    const outputString = outputBuffer.toString().split("\x00")[1];
-                    process.stdout.write(outputString);
-                    break;
-                }
-
-            default:
-                throw new Error(`Unsupported flag ${flag}`);
+        if (this.flag !== "-p") {
+            throw new Error(`Unsupported flag ${this.flag}`);
         }
+
+        const folder = this.commitSHA.slice(0, 2);
+        const fileName = this.commitSHA.slice(2);
+        const objectPath = path.join(
+            process.cwd(),
+            ".git",
+            "objects",
+            folder,
+            fileName
+        );
+
+        if (!fs.existsSync(objectPath)) {
+            throw new Error(`Not a valid object ${this.commitSHA}`);
+        }
+
+        const compressed = fs.readFileSync(objectPath);
+        const decompressed = zlib.inflateSync(compressed);
+        const content = decompressed.toString().split("\x00")[1];
+
+        // ✅ This is the only output
+        process.stdout.write(content);
     }
 }
 
