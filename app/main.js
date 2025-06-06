@@ -4,7 +4,7 @@ const GitClient = require("./commands/client.js");
 const CatFileCommand = require("./commands/cat-file.js");
 const gitClient = new GitClient();
 const command = process.argv[2];
-
+const hashObjectCommand = require("./commands/hash-object.js");
 switch (command) {
     case "init":
         createGitDirectory();
@@ -12,6 +12,9 @@ switch (command) {
 
     case "cat-file":
         handleCatFileCommand();
+        break;
+    case "hash-object":
+        handleHashObjectCommand();
         break;
 
     default:
@@ -36,5 +39,16 @@ function handleCatFileCommand() {
     const commitSHA = process.argv[4];
 
     const command = new CatFileCommand(flag, commitSHA);
+    gitClient.run(command);
+}
+
+function handleHashObjectCommand() {
+    let flag = process.argv[3];
+    let filepath = process.argv[4];
+    if (!filepath) {
+        filepath = flag;
+        flag = null;
+    }
+    const command = new hashObjectCommand(flag, filepath);
     gitClient.run(command);
 }

@@ -17,7 +17,7 @@ class CatFileCommand {
         const fileName = this.commitSHA.slice(2);
         const objectPath = path.join(
             process.cwd(),
-            ".git",
+            "test-dir",
             "objects",
             folder,
             fileName
